@@ -136,6 +136,12 @@ Pil ömrü (gün) = Kullanılabilir pil kapasitesi (mAh) / [Ortalama akım (mA) 
 ![Arduino IDE Kodu](Kod.png)
 
 
+### Arduino Kaynak Kodu
+
+DS18B20 sıcaklık sensöründen veri okumak için kullanılan Arduino kaynak kodu aşağıdaki dosyada bulunmaktadır.
+
+[DS18B20 Sıcaklık Ölçümü Arduino Kodu](DS18B20_Sicaklik_Olcumu.ino)
+
 
 
 
