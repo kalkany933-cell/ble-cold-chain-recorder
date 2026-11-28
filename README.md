@@ -138,28 +138,92 @@ Pil ömrü (gün) = Kullanılabilir pil kapasitesi (mAh) / [Ortalama akım (mA) 
 
 
 
-9. Proje Durumu
-Çalışma	Durum
-ESP32 kartının temin edilmesi	Tamamlandı
-DS18B20 sensörünün temin edilmesi	Tamamlandı
-Mikro USB kablonun temin edilmesi	Tamamlandı
-Jumper kabloların temin edilmesi	Tamamlandı
-Breadboard temin edilmesi	Tamamlandı
-4.7 kΩ direncin temin edilmesi	Tamamlandı
-Multimetrenin temin edilmesi	Tamamlandı
-Arduino IDE kurulumu	
-ESP32 kart paketinin kurulumu	
-DS18B20 sensör bağlantısının yapılması	
-İlk sıcaklık ölçümünün alınması	
-BLE Advertising uygulaması	
-Sıcaklık doğruluk testi	
-Ortalama akım ölçümü	
-Pil ömrü tahmini	
-10. İlk Gerçekleştirilecek Çalışma
-Arduino IDE kurulacaktır.
-ESP32 kart paketi yüklenecektir.
-OneWire ve DallasTemperature kütüphaneleri kurulacaktır.
-DS18B20 sensörü ESP32 kartına bağlanacaktır.
-Sensörden sıcaklık okunarak Seri Monitör üzerinden görüntülenecektir.
 
-Bu aşamada amaç, sensör bağlantısının ve sıcaklık okuma işleminin doğru çalıştığını doğrulamaktır.
+## 9. Proje Durumu
+
+| Çalışma | Durum |
+|---|---|
+| ESP32 kartının temin edilmesi | Tamamlandı |
+| DS18B20 sensörünün temin edilmesi | Tamamlandı |
+| Mikro USB kablonun temin edilmesi | Tamamlandı |
+| Jumper kabloların temin edilmesi | Tamamlandı |
+| Breadboard temin edilmesi | Tamamlandı |
+| 4.7 kΩ direncin temin edilmesi | Tamamlandı |
+| Multimetrenin temin edilmesi | Tamamlandı |
+| Arduino IDE kurulumu | Tamamlandı |
+| ESP32 kart paketinin kurulumu | Tamamlandı |
+| OneWire kütüphanesinin kurulumu | Tamamlandı |
+| DallasTemperature kütüphanesinin kurulumu | Tamamlandı |
+| DS18B20 sensörünün ESP32'ye bağlanması | Tamamlandı |
+| Sıcaklık okuma kodunun hazırlanması | Tamamlandı |
+| Kodun başarıyla derlenmesi | Tamamlandı |
+| Kodun ESP32'ye yüklenmesi | Tamamlandı |
+| Serial Monitor üzerinden sıcaklık verisinin alınması | Tamamlandı |
+| Oda sıcaklığında ilk ölçüm testi | Tamamlandı |
+| Sensör ölçümünün referans termometreyle karşılaştırılması | Beklemede |
+| BLE Advertising uygulaması | Beklemede |
+| BLE veri paketinin doğrulanması | Beklemede |
+| Ortalama akım ölçümü | Beklemede |
+| Pil ömrü tahmini | Beklemede |
+
+
+## 10. Arduino IDE Kurulumu ve İlk Sıcaklık Ölçümü
+
+Bu aşamada ESP32 geliştirme kartı ile DS18B20 sıcaklık sensörünün haberleşmesi sağlanmıştır.
+
+Arduino IDE geliştirme ortamı kurulmuş, ESP32 kart paketi yüklenmiş ve sıcaklık sensörünün okunabilmesi için OneWire ve DallasTemperature kütüphaneleri kurulmuştur.
+
+### 10.1. Donanım Bağlantısı
+
+DS18B20 su geçirmez sıcaklık sensörü ESP32 geliştirme kartına bağlanmıştır.
+
+Bağlantılar aşağıdaki şekilde gerçekleştirilmiştir:
+
+| DS18B20 | ESP32 |
+|---|---|
+| Kırmızı kablo (VCC) | 3V3 |
+| Sarı kablo (DATA) | GPIO 4 |
+| Siyah kablo (GND) | GND |
+
+Veri hattında 4.7 kΩ pull-up direnci kullanılmıştır.
+
+Sensör ile ESP32 arasındaki haberleşme OneWire protokolü üzerinden gerçekleştirilmiştir.
+
+### 10.2. Sıcaklık Okuma Kodunun Yüklenmesi
+
+DS18B20 sensöründen sıcaklık verisi okumak amacıyla Arduino IDE üzerinde C++ kodu hazırlanmıştır.
+
+Hazırlanan kodun özellikleri:
+
+- Sensör çözünürlüğü 12 bit olarak ayarlanmıştır.
+- Sıcaklık ölçümü her 1 saniyelik döngüde başlatılmaktadır.
+- Ölçümün tamamlanması için 750 ms beklenmektedir.
+- Sıcaklık değerleri Celsius (°C) cinsinden okunmaktadır.
+- Ölçüm sonuçları Serial Monitor üzerinden görüntülenmektedir.
+- Sensör bağlantısı kesildiğinde hata mesajı verilmektedir.
+
+Kod başarıyla derlenmiş ve ESP32 geliştirme kartına yüklenmiştir.
+
+### 10.3. İlk Sıcaklık Ölçüm Sonuçları
+
+Kodun ESP32'ye yüklenmesinin ardından Arduino IDE Serial Monitor üzerinden sıcaklık değerleri başarıyla görüntülenmiştir.
+
+İlk ölçüm, kalorifer peteğinin çalıştığı oda ortamında gerçekleştirilmiştir. Bu nedenle sensörden alınan sıcaklık değerlerinin oda sıcaklığından bir miktar yüksek olduğu gözlemlenmiştir.
+
+Bu çalışma sonucunda:
+
+- ESP32 ile DS18B20 arasındaki haberleşme doğrulanmıştır.
+- Sensörden sıcaklık verisi okunabildiği görülmüştür.
+- Ölçüm sonuçlarının Serial Monitor üzerinden görüntülenmesi sağlanmıştır.
+- İlk sıcaklık okuma deneyi başarıyla tamamlanmıştır.
+
+**Not:** Bu aşamada sensörün referans termometreye göre ölçüm hatası henüz hesaplanmamıştır. ±1 °C doğruluk hedefinin doğrulanması için karşılaştırmalı ölçüm yapılması gerekmektedir.
+
+### 10.4. Sonraki Çalışmalar
+
+- Sensör ölçümlerinin referans termometre ile karşılaştırılması.
+- Farklı sıcaklık ortamlarında ölçüm testlerinin yapılması.
+- BLE Advertising üzerinden sıcaklık verisinin yayınlanması.
+- BLE veri paketinin doğrulanması.
+- Sistemin güç tüketiminin ölçülmesi.
+- Ortalama akım üzerinden pil ömrünün tahmin edilmesi.
