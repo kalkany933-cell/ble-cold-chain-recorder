@@ -120,6 +120,24 @@ Pil ömrü hesabı:
 
 Pil ömrü (gün) = Kullanılabilir pil kapasitesi (mAh) / [Ortalama akım (mA) × 24]
 
+
+## 8.4. DS18B20 Sıcaklık Ölçüm Görselleri
+
+### Oda Sıcaklığı Testi
+
+![Oda Sıcaklığı](Oda_Sıcaklığı.png)
+
+### Buzlu Su Testi
+
+![Buzlu Su](Buzlu_Su.png)
+
+### Arduino IDE Kod Görüntüsü
+
+![Arduino IDE Kodu](Kod.png)
+
+
+
+
 9. Proje Durumu
 Çalışma	Durum
 ESP32 kartının temin edilmesi	Tamamlandı
