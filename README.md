@@ -121,30 +121,6 @@ Pil ömrü hesabı:
 Pil ömrü (gün) = Kullanılabilir pil kapasitesi (mAh) / [Ortalama akım (mA) × 24]
 
 
-## 8.4. DS18B20 Sıcaklık Ölçüm Görselleri
-
-### Oda Sıcaklığı Testi
-
-![Oda Sıcaklığı](Oda_Sıcaklığı.png)
-
-### Buzlu Su Testi
-
-![Buzlu Su](Buzlu_Su.png)
-
-### Arduino IDE Kod Görüntüsü
-
-![Arduino IDE Kodu](Kod.png)
-
-
-### Arduino Kaynak Kodu
-
-DS18B20 sıcaklık sensöründen veri okumak için kullanılan Arduino kaynak kodu aşağıdaki dosyada bulunmaktadır.
-
-[DS18B20 Sıcaklık Ölçümü Arduino Kodu](DS18B20_Sicaklik_Olcumu.ino)
-
-
-
-
 ## 9. Proje Durumu
 
 | Çalışma | Durum |
