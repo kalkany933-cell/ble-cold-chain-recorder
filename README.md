@@ -166,6 +166,7 @@ DS18B20 sıcaklık sensöründen veri okumak için kullanılan Arduino kaynak ko
 | Kodun ESP32'ye yüklenmesi | Tamamlandı |
 | Serial Monitor üzerinden sıcaklık verisinin alınması | Tamamlandı |
 | Oda sıcaklığında ilk ölçüm testi | Tamamlandı |
+  Buzlu su ortamında ilk sıcaklık ölçümü testi | Tamamlandı
 | Sensör ölçümünün referans termometreyle karşılaştırılması | Beklemede |
 | BLE Advertising uygulaması | Beklemede |
 | BLE veri paketinin doğrulanması | Beklemede |
@@ -210,22 +211,50 @@ Hazırlanan kodun özellikleri:
 
 Kod başarıyla derlenmiş ve ESP32 geliştirme kartına yüklenmiştir.
 
-### 10.3. İlk Sıcaklık Ölçüm Sonuçları
+### 10.3. İlk Sıcaklık Ölçümü Deneyleri
 
 Kodun ESP32'ye yüklenmesinin ardından Arduino IDE Serial Monitor üzerinden sıcaklık değerleri başarıyla görüntülenmiştir.
 
-İlk ölçüm, kalorifer peteğinin çalıştığı oda ortamında gerçekleştirilmiştir. Bu nedenle sensörden alınan sıcaklık değerlerinin oda sıcaklığından bir miktar yüksek olduğu gözlemlenmiştir.
+**Deney 1 – Oda sıcaklığı ölçümü**
 
-Bu çalışma sonucunda:
+- Ölçülen sıcaklık: Yaklaşık 26.37–26.44 °C
+- Ölçüm aralığı: Yaklaşık 1 saniye
+- Sonuç: Sensör oda ortamındaki sıcaklığı başarıyla okumuştur. Ölçüm sırasında kalorifer peteğinin çalışıyor olması ortam sıcaklığını etkilemiştir.
 
-- ESP32 ile DS18B20 arasındaki haberleşme doğrulanmıştır.
-- Sensörden sıcaklık verisi okunabildiği görülmüştür.
-- Ölçüm sonuçlarının Serial Monitor üzerinden görüntülenmesi sağlanmıştır.
-- İlk sıcaklık okuma deneyi başarıyla tamamlanmıştır.
+**Deney 2 – Buzlu su sıcaklığı ölçümü**
 
-**Not:** Bu aşamada sensörün referans termometreye göre ölçüm hatası henüz hesaplanmamıştır. ±1 °C doğruluk hedefinin doğrulanması için karşılaştırmalı ölçüm yapılması gerekmektedir.
+- İlk görüntülenen değer: 0.75 °C
+- Son görüntülenen değer: -0.31 °C
+- Ölçüm aralığı: Yaklaşık 1 saniye
+- Sonuç: Sensör buzlu su ortamındaki sıcaklık değişimine tepki vermiştir.
 
-### 10.4. Sonraki Çalışmalar
+**Genel değerlendirme:** ESP32 ile DS18B20 arasındaki haberleşme sağlanmış ve farklı sıcaklık koşullarında ölçüm alınmıştır.
+
+**Not:** ±1 °C ölçüm doğruluğu hedefi henüz referans termometreyle karşılaştırılarak doğrulanmamıştır.
+
+
+
+### 10.4. Deney Görselleri ve Arduino Kaynak Kodu
+
+**Oda Sıcaklığı Testi**
+
+Buraya Oda_Sıcaklığı.png görseli eklenecek.
+
+**Buzlu Su Testi**
+
+Buraya Buzlu_Su.png görseli eklenecek.
+
+**Arduino IDE Kod Görüntüsü**
+
+Buraya Kod.png görseli eklenecek.
+
+**Arduino Kaynak Kodu**
+
+[DS18B20 Sıcaklık Ölçümü Arduino Kodu](DS18B20_Sicaklik_Olcumu.ino)
+
+
+
+### 10.5. Sonraki Çalışmalar
 
 - Sensör ölçümlerinin referans termometre ile karşılaştırılması.
 - Farklı sıcaklık ortamlarında ölçüm testlerinin yapılması.
