@@ -209,6 +209,15 @@ Kodun ESP32'ye yüklenmesinin ardından Arduino IDE Serial Monitor üzerinden s�
 **Not:** ±1 °C ölçüm doğruluğu hedefi henüz referans termometreyle karşılaştırılarak doğrulanmamıştır.
 
 
+### 10.3.1 Referans Termometre ile Karşılaştırma
+
+| Ölçüm ortamı | Sensör ölçümleri (°C) | Sensör ortalaması (°C) | Referans ölçümü | Ortalama mutlak fark (°C) | En büyük mutlak fark (°C) |
+| --- | --- | ---: | --- | ---: | ---: |
+| Buzlu su | 0.75, 0.50, 0.44, 0.31, 0.19 | 0.438 | Mevcut değil | Hesaplanamadı | Hesaplanamadı |
+| Oda sıcaklığı | 26.37, 26.37, 26.37, 26.44, 26.44 | 26.404 | Mevcut değil | Hesaplanamadı | Hesaplanamadı |
+
+**Açıklama:** DS18B20 sensörü ile buzlu su ve oda ortamında beşer sıcaklık ölçümü gerçekleştirilmiştir. Referans termometre bulunmadığından ölçümlerin ortalama mutlak farkı ve en büyük mutlak farkı hesaplanamamış, referans karşılaştırması sonraki testlere bırakılmıştır.
+
 
 ### 10.4. Deney Görselleri ve Arduino Kaynak Kodu
 
