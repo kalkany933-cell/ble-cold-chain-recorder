@@ -112,16 +112,19 @@ Byte sıralaması (endianness), BLE reklam türü ve Manufacturer ID alıcı tar
 
 
 8. Ölçüm ve Test Planı
+
 8.1. Sıcaklık Ölçüm Testi
 DS18B20 sensöründen sıcaklık verisi alınacaktır.
 Aynı ortamın sıcaklığı referans termometre ile ölçülecektir.
 Sensör ölçümü ile referans termometre ölçümü karşılaştırılacaktır.
 Hata miktarı hesaplanacaktır.
 Hedef, ölçüm farkının ±1 °C sınırları içinde kalmasıdır.
+
 8.2. BLE Haberleşme Testi
 ESP32 üzerinden BLE Advertising başlatılacaktır.
 Sıcaklık verisinin BLE paketi içerisinde yayınlandığı kontrol edilecektir.
 Yayınlanan veri paketinin doğru biçimde çözümlenmesi test edilecektir.
+
 8.3. Güç Tüketimi ve Pil Ömrü Testi
 Sistemin aktif çalışma akımı ölçülecektir.
 Uyku modu kullanılacaksa uyku akımı ölçülecektir.
