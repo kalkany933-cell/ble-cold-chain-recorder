@@ -236,19 +236,22 @@ Kodun ESP32'ye yüklenmesinin ardından Arduino IDE Serial Monitor üzerinden s�
 
 ### 10.4. Deney Görselleri ve Arduino Kaynak Kodu
 
-**Oda Sıcaklığı Testi**
+### Oda Sıcaklığı Testi
 
-Buraya Oda_Sıcaklığı.png görseli eklenecek.
+![Oda Sıcaklığı](Oda_Sıcaklığı.png)
 
-**Buzlu Su Testi**
+### Buzlu Su Testi
 
-Buraya Buzlu_Su.png görseli eklenecek.
+![Buzlu Su](Buzlu_Su.png)
 
-**Arduino IDE Kod Görüntüsü**
+### Arduino IDE Kod Görüntüsü
 
-Buraya Kod.png görseli eklenecek.
+![Arduino IDE Kodu](Kod.png)
 
-**Arduino Kaynak Kodu**
+
+### Arduino Kaynak Kodu
+
+DS18B20 sıcaklık sensöründen veri okumak için kullanılan Arduino kaynak kodu aşağıdaki dosyada bulunmaktadır.
 
 [DS18B20 Sıcaklık Ölçümü Arduino Kodu](DS18B20_Sicaklik_Olcumu.ino)
 
