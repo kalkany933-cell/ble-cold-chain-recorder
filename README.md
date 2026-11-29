@@ -225,7 +225,7 @@ Kodun ESP32'ye yüklenmesinin ardından Arduino IDE Serial Monitor üzerinden s�
 **Not:** ±1 °C ölçüm doğruluğu hedefi henüz referans termometreyle karşılaştırılarak doğrulanmamıştır.
 
 
-### 10.3.1 Referans Termometre ile Karşılaştırma
+### 10.3.1. Referans Termometre ile Karşılaştırma
 
 | Ölçüm ortamı | Sensör ölçümleri (°C) | Sensör ortalaması (°C) | Referans ölçümü | Ortalama mutlak fark (°C) | En büyük mutlak fark (°C) |
 | --- | --- | ---: | --- | ---: | ---: |
@@ -257,12 +257,12 @@ DS18B20 sıcaklık sensöründen veri okumak için kullanılan Arduino kaynak ko
 [DS18B20 Sıcaklık Ölçümü Arduino Kodu](DS18B20_Sicaklik_Olcumu.ino)
 
 
-### 10.5 Literatür Taraması ve Araştırma Boşlukları
+### 10.5. Literatür Taraması ve Araştırma Boşlukları
 
 Sharma ve arkadaşları (2022), güneş enerjili soğutma sistemlerini incelemiş ve sıcaklık ihlali oranının %5'in altında olduğunu belirtirken yüksek kurulum maliyeti ve panel bakımı sorunlarına dikkat çekmiştir. Kumar ve arkadaşları (2019) ile Namgyal ve arkadaşları (2016), saha koşullarında sıcaklık ihlallerini ve manuel izleme yöntemlerinin yetersizliklerini ele almış; Namgyal ve arkadaşları dijital veri kaydedicilerin manuel izlemeye kıyasla daha fazla ihlal tespit ettiğini bildirmiştir. Rao ve arkadaşları (2020), eVIN programını değerlendirerek sıcaklık ihlallerinde %30–55 azalma bildirirken kırsal bölgelerde mobil ağ kapsama sorunlarına dikkat çekmiştir. Bu çalışmalar, kesintisiz sıcaklık takibi, iletişim altyapısı ve enerji sürekliliğinin soğuk zincir sistemleri açısından önemli olduğunu göstermektedir. Bu projede ESP32 ve DS18B20 kullanılarak sıcaklık ölçümü yapılması, BLE üzerinden kablosuz veri yayınının gerçekleştirilmesi ve pil ömrünün değerlendirilmesi hedeflenerek dijital izleme ve düşük güç tüketimli kablosuz iletişim alanlarına katkı sunulması amaçlanmaktadır.
 
 
-### 10.5.1 Kaynakça
+### 10.5.1. Kaynakça
 
 1. Sharma, A. ve ark. (2022). *Güneş Enerjili Soğutma Değerlendirmesi.* Tam çalışma başlığı: ___; Yayın yeri: ___; DOI: ___.
 
@@ -275,7 +275,7 @@ Sharma ve arkadaşları (2022), güneş enerjili soğutma sistemlerini incelemi�
 5. Kumar, R. ve ark. (2021). *Kesitsel Saha Araştırması.* Tam çalışma başlığı: ___; Yayın yeri: ___; DOI: ___.
 
 
-### 10.6 Sonraki Çalışmalar
+### 10.6. Sonraki Çalışmalar
 
 - Sensör ölçümlerinin referans termometre ile karşılaştırılması.
 - Farklı sıcaklık ortamlarında ölçüm testlerinin yapılması.
