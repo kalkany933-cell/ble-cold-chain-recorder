@@ -5,6 +5,7 @@ Bu projede, ilaç ve aşıların saklandığı ortamlardaki sıcaklığı ölçe
 
 Sistemin temel amacı sıcaklık bilgisinin düzenli olarak ölçülmesi ve BLE aracılığıyla alıcı sisteme aktarılmasıdır.
 
+
 2. Proje Kapsamı
 
 Bu çalışmada yalnızca verici (BLE etiket) tarafı gerçekleştirilecektir.
@@ -24,6 +25,8 @@ Alıcı sistemin yazılımı
 Veri hafızası ve kayıt sistemi
 Ekran ve grafik arayüzü
 Bulut sistemi
+
+
 3. Kullanılacak Donanımlar
 ESP32 ESP-32S WiFi + Bluetooth Dual-Mode geliştirme kartı (30 pin)
 Su geçirmez DS18B20 dijital sıcaklık sensörü
@@ -32,12 +35,16 @@ Breadboard ve jumper kablolar
 
 Sensör ile mikrodenetleyici arasındaki haberleşme OneWire protokolü üzerinden gerçekleştirilecektir.
 
+
+
 4. Başarı Kriterleri
 Ölçüt	Hedef
 Sıcaklık ölçüm hatası	Referans termometreye göre ±1 °C veya daha az
 Tahmini pil ömrü	En az 30 gün
 
 Bu değerler proje hedefidir. Gerçek ölçüm ve test sonuçları elde edildikten sonra doğrulanacaktır.
+
+
 
 5. Sistem Blok Diyagramı
 text
@@ -61,6 +68,8 @@ text
        Alıcı Sistem
     (Proje kapsamı dışında)
 
+
+
 6. Malzeme Listesi
 
 Fiyatlar Robotistan üzerinden alınan ve %20 KDV dâhil olduğu belirtilen satın alma tutarlarıdır.
@@ -82,6 +91,8 @@ Robotistan satın alma toplamı: 551,98 TL
 
 Not: Jumper kablolar, breadboard ve multimetre önceden mevcut olduğundan bunlar için yeni bir harcama yapılmamıştır. Temin edilecek veya ödünç alınacak malzemelerin fiyatları henüz belli değildir ve toplam alışveriş tutarına dâhil edilmemiştir.
 
+
+
 7. BLE Veri Paketi
 
 Sıcaklık bilgisi, çalışma süresini gösteren sayaç ve pil seviyesi BLE üzerinden yayınlanacak şekilde planlanmıştır.
@@ -98,6 +109,8 @@ Zaman bilgisi gerçek tarih ve saat değildir; cihaz açıldıktan sonra geçen 
 Sıcaklık verisi 0.01 °C çözünürlükte kodlanacaktır.
 Pil yüzdesi henüz kesinleştirilmemiştir.
 Byte sıralaması (endianness), BLE reklam türü ve Manufacturer ID alıcı tarafla birlikte kesinleştirilecektir.
+
+
 8. Ölçüm ve Test Planı
 8.1. Sıcaklık Ölçüm Testi
 DS18B20 sensöründen sıcaklık verisi alınacaktır.
