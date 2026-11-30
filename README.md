@@ -107,30 +107,39 @@ Sıcaklık bilgisi, çalışma süresini gösteren sayaç ve pil seviyesi BLE ü
 - Byte sıralaması (endianness), BLE reklam türü ve Manufacturer ID alıcı tarafla birlikte kesinleştirilecektir.
 
 
-8. Ölçüm ve Test Planı
+## 8. Ölçüm ve Test Planı
 
-8.1. Sıcaklık Ölçüm Testi
-DS18B20 sensöründen sıcaklık verisi alınacaktır.
-Aynı ortamın sıcaklığı referans termometre ile ölçülecektir.
-Sensör ölçümü ile referans termometre ölçümü karşılaştırılacaktır.
-Hata miktarı hesaplanacaktır.
-Hedef, ölçüm farkının ±1 °C sınırları içinde kalmasıdır.
+### 8.1. Sıcaklık Ölçüm Testi
 
-8.2. BLE Haberleşme Testi
-ESP32 üzerinden BLE Advertising başlatılacaktır.
-Sıcaklık verisinin BLE paketi içerisinde yayınlandığı kontrol edilecektir.
-Yayınlanan veri paketinin doğru biçimde çözümlenmesi test edilecektir.
+- DS18B20 sensöründen sıcaklık verisi alınacaktır.
+- Aynı ortamın sıcaklığı referans termometre ile ölçülecektir.
+- Sensör ölçümü ile referans termometre ölçümü karşılaştırılacaktır.
+- İki ölçüm arasındaki hata miktarı hesaplanacaktır.
+- **Hedef:** Ölçüm farkının ±1 °C sınırları içerisinde kalmasıdır.
 
-8.3. Güç Tüketimi ve Pil Ömrü Testi
-Sistemin aktif çalışma akımı ölçülecektir.
-Uyku modu kullanılacaksa uyku akımı ölçülecektir.
-BLE yayın sırasındaki akım tüketimi değerlendirilecektir.
-Çalışma sürelerine göre ortalama akım hesaplanacaktır.
-Ortalama akım ve kullanılabilir pil kapasitesi üzerinden tahmini pil ömrü bulunacaktır.
+### 8.2. BLE Haberleşme Testi
 
-Pil ömrü hesabı:
+- ESP32 üzerinden BLE Advertising başlatılacaktır.
+- Sıcaklık verisinin BLE veri paketi içerisinde yayınlandığı kontrol edilecektir.
+- Yayınlanan veri paketinin doğru biçimde çözümlenmesi test edilecektir.
 
-Pil ömrü (gün) = Kullanılabilir pil kapasitesi (mAh) / [Ortalama akım (mA) × 24]
+### 8.3. Güç Tüketimi ve Pil Ömrü Testi
+
+- Sistemin aktif çalışma akımı ölçülecektir.
+- Uyku modu kullanılması durumunda uyku akımı ölçülecektir.
+- BLE yayın sırasındaki akım tüketimi değerlendirilecektir.
+- Farklı çalışma durumları ve süreleri dikkate alınarak ortalama akım hesaplanacaktır.
+- Ortalama akım ve kullanılabilir pil kapasitesi üzerinden tahmini pil ömrü belirlenecektir.
+
+**Pil ömrü hesaplama formülü:**
+
+\[
+\text{Pil Ömrü (gün)} =
+\frac{\text{Kullanılabilir Pil Kapasitesi (mAh)}}
+{\text{Ortalama Akım (mA)} \times 24}
+\]
+
+**Not:** Bu bölümde belirtilen testler proje kapsamında gerçekleştirilecek çalışmaları ifade etmektedir. Test sonuçları elde edildikçe ilgili bölümler güncellenecektir.
 
 
 ## 9. Proje Durumu
