@@ -1,31 +1,30 @@
-BLE Tabanlı İlaç ve Aşı Soğuk Zincir Takip Etiketi
-1. Proje Konusu
+# BLE Tabanlı İlaç ve Aşı Soğuk Zincir Takip Etiketi
+
+## 1. Proje Konusu
 
 Bu projede, ilaç ve aşıların saklandığı ortamlardaki sıcaklığı ölçerek Bluetooth Low Energy (BLE) üzerinden kablosuz olarak ileten bir takip etiketi geliştirilecektir.
 
-Sistemin temel amacı sıcaklık bilgisinin düzenli olarak ölçülmesi ve BLE aracılığıyla alıcı sisteme aktarılmasıdır.
+Sistemin temel amacı, sıcaklık bilgisinin düzenli olarak ölçülmesi ve BLE aracılığıyla alıcı sisteme aktarılmasıdır.
 
+## 2. Proje Kapsamı
 
-2. Proje Kapsamı
+Bu çalışmada yalnızca **verici (BLE etiket) tarafının** gerçekleştirilmesi hedeflenmektedir.
 
-Bu çalışmada yalnızca verici (BLE etiket) tarafı gerçekleştirilecektir.
+**Proje kapsamında gerçekleştirilecek çalışmalar:**
 
-Proje kapsamında:
+- DS18B20 sıcaklık sensörü ile sıcaklık ölçümü
+- ESP32 mikrodenetleyici ile sensör verisinin okunması
+- BLE Advertising üzerinden sıcaklık verisinin yayınlanması
+- Güç tüketiminin ölçülmesi
+- Ortalama akım üzerinden tahmini pil ömrünün hesaplanması
 
-DS18B20 sıcaklık sensörü ile sıcaklık ölçümü,
-ESP32 mikrodenetleyici ile sensör verisinin okunması,
-BLE Advertising üzerinden sıcaklık verisinin yayınlanması,
-Güç tüketiminin ölçülmesi,
-Ortalama akım üzerinden pil ömrünün tahmin edilmesi
+**Proje kapsamı dışında kalan çalışmalar:**
 
-Proje kapsamı dışında:
-
-Mobil uygulama,
-Alıcı sistemin yazılımı,
-Veri hafızası ve kayıt sistemi,
-Ekran ve grafik arayüzü,
-Bulut sistemi,
-
+- Mobil uygulama geliştirilmesi
+- Alıcı sistemin yazılımı
+- Veri hafızası ve kayıt sistemi
+- Ekran ve grafik arayüzü
+- Bulut sistemi
 
 ## 3. Kullanılacak Donanımlar
 
