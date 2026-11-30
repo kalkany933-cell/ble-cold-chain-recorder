@@ -12,106 +12,99 @@ Bu çalışmada yalnızca verici (BLE etiket) tarafı gerçekleştirilecektir.
 
 Proje kapsamında:
 
-DS18B20 sıcaklık sensörü ile sıcaklık ölçümü
-ESP32 mikrodenetleyici ile sensör verisinin okunması
-BLE Advertising üzerinden sıcaklık verisinin yayınlanması
-Güç tüketiminin ölçülmesi
+DS18B20 sıcaklık sensörü ile sıcaklık ölçümü,
+ESP32 mikrodenetleyici ile sensör verisinin okunması,
+BLE Advertising üzerinden sıcaklık verisinin yayınlanması,
+Güç tüketiminin ölçülmesi,
 Ortalama akım üzerinden pil ömrünün tahmin edilmesi
 
 Proje kapsamı dışında:
 
-Mobil uygulama
-Alıcı sistemin yazılımı
-Veri hafızası ve kayıt sistemi
-Ekran ve grafik arayüzü
-Bulut sistemi
+Mobil uygulama,
+Alıcı sistemin yazılımı,
+Veri hafızası ve kayıt sistemi,
+Ekran ve grafik arayüzü,
+Bulut sistemi,
 
 
-3. Kullanılacak Donanımlar
-   
-ESP32 ESP-32S WiFi + Bluetooth Dual-Mode geliştirme kartı (30 pin),
-Su geçirmez DS18B20 dijital sıcaklık sensörü,
-4.7 kΩ pull-up direnci,
-Breadboard ve jumper kablolar
+## 3. Kullanılacak Donanımlar
 
-Sensör ile mikrodenetleyici arasındaki haberleşme OneWire protokolü üzerinden gerçekleştirilecektir.
+Projede ilaç ve aşıların soğuk zincir koşullarını izlemek amacıyla aşağıdaki donanımlar kullanılacaktır:
 
+| Donanım | Açıklama |
+|---|---|
+| ESP32 ESP-32S WiFi + Bluetooth Dual-Mode geliştirme kartı (30 pin) | Sıcaklık verisinin okunması ve BLE üzerinden yayınlanması |
+| Su geçirmez DS18B20 dijital sıcaklık sensörü | Ortam sıcaklığının ölçülmesi |
+| 4.7 kΩ pull-up direnci | OneWire veri hattının kararlı çalışmasının sağlanması |
+| Breadboard | Devre bağlantılarının gerçekleştirilmesi |
+| Erkek-erkek jumper kablolar | Elektriksel bağlantıların yapılması |
 
-
-4. Başarı Kriterleri
-   
-Ölçüt	Hedef
-Sıcaklık ölçüm hatası	Referans termometreye göre ±1 °C veya daha az
-Tahmini pil ömrü	En az 30 gün
-
-Bu değerler proje hedefidir. Gerçek ölçüm ve test sonuçları elde edildikten sonra doğrulanacaktır.
+Sensör ile mikrodenetleyici arasındaki haberleşme **OneWire protokolü** üzerinden gerçekleştirilecektir. ESP32, DS18B20 sensöründen aldığı sıcaklık verisini işleyecek ve proje kapsamında BLE Advertising üzerinden yayınlayacaktır.
 
 
+## 4. Başarı Kriterleri
 
-5. Sistem Blok Diyagramı
-   
+| Ölçüt | Hedef |
+|---|---|
+| Sıcaklık ölçüm hatası | Referans termometreye göre ±1 °C veya daha az |
+| Tahmini pil ömrü | En az 30 gün |
 
-       Güç Kaynağı
-            |
-            v
-          ESP32
-            |
-            | OneWire
-            v
-         DS18B20  Sıcaklık Sensörü
-     
-            |
-            v
-      Sıcaklık Verisi
-            |
-            v
-      BLE Advertising
-            |
-            v
-       Alıcı Sistem
-    (Proje kapsamı dışında)
+**Not:** Belirtilen değerler proje hedefidir. Gerçek ölçüm ve test sonuçları elde edildikten sonra bu hedeflerin karşılanıp karşılanmadığı doğrulanacaktır.
 
 
+## 5. Sistem Blok Diyagramı
 
-6. Malzeme Listesi
+```mermaid
+flowchart TD
+    A["Güç Kaynağı"] --> B["ESP32 Geliştirme Kartı"]
+    B -->|OneWire| C["DS18B20 Sıcaklık Sensörü"]
+    C --> D["Sıcaklık Verisi"]
+    D --> E["BLE Advertising"]
+    E --> F["Alıcı Sistem<br/>(Proje kapsamı dışında)"]
+```
+
+
+## 6. Malzeme Listesi
 
 Fiyatlar Robotistan üzerinden alınan ve %20 KDV dâhil olduğu belirtilen satın alma tutarlarıdır.
 
-Malzeme	Adet	Durum	Birim Fiyat (TL)	Toplam (TL)
-ESP32 ESP-32S WiFi + Bluetooth Dual-Mode geliştirme kartı (30 pin)	1	Elimde	431,46	431,46
-Su geçirmez DS18B20 dijital sıcaklık sensörü	1	Elimde	69,13	69,13
-1/4 W 4.7 kΩ direnç	50	Elimde	0,25	12,50
-Mikro USB kablo	1	Elimde	38,89	38,89
-Erkek-erkek jumper kablo	1 takım	Elimde	—	0,00
-Breadboard	1	Elimde	—	0,00
-Multimetre	1	Elimde	—	0,00
-3.7 V LiPo pil	1	Temin edilecek	—	—
-Pil bağlantı kablosu / konnektörü	1	Temin edilecek	—	—
-Referans termometre	1	Ödünç alınacak / temin edilecek	—	—
-Akım ölçümü için uygun ölçüm cihazı	1	Ödünç alınacak / temin edilecek	—	—
+| Malzeme | Adet | Durum | Birim Fiyat (TL) | Toplam (TL) |
+|---|---:|---|---:|---:|
+| ESP32 ESP-32S WiFi + Bluetooth Dual-Mode geliştirme kartı (30 pin) | 1 | Elimde | 431,46 | 431,46 |
+| Su geçirmez DS18B20 dijital sıcaklık sensörü | 1 | Elimde | 69,13 | 69,13 |
+| 1/4 W 4.7 kΩ direnç | 50 | Elimde | 0,25 | 12,50 |
+| Mikro USB kablo | 1 | Elimde | 38,89 | 38,89 |
+| Erkek-erkek jumper kablo | 1 takım | Elimde | — | 0,00 |
+| Breadboard | 1 | Elimde | — | 0,00 |
+| Multimetre | 1 | Elimde | — | 0,00 |
+| 3.7 V LiPo pil | 1 | Temin edilecek | — | — |
+| Pil bağlantı kablosu / konnektörü | 1 | Temin edilecek | — | — |
+| Referans termometre | 1 | Ödünç alınacak / temin edilecek | — | — |
+| Akım ölçümü için uygun ölçüm cihazı | 1 | Ödünç alınacak / temin edilecek | — | — |
 
-Robotistan satın alma toplamı: 551,98 TL
+**Robotistan satın alma toplamı: 551,98 TL**
 
-Not: Jumper kablolar, breadboard ve multimetre önceden mevcut olduğundan bunlar için yeni bir harcama yapılmamıştır. Temin edilecek veya ödünç alınacak malzemelerin fiyatları henüz belli değildir ve toplam alışveriş tutarına dâhil edilmemiştir.
+**Not:** Jumper kablolar, breadboard ve multimetre önceden mevcut olduğundan bunlar için yeni bir harcama yapılmamıştır. Temin edilecek veya ödünç alınacak malzemelerin fiyatları henüz belli değildir ve toplam alışveriş tutarına dâhil edilmemiştir.
 
 
 
-7. BLE Veri Paketi
+## 7. BLE Veri Paketi
 
 Sıcaklık bilgisi, çalışma süresini gösteren sayaç ve pil seviyesi BLE üzerinden yayınlanacak şekilde planlanmıştır.
 
-Alan	Veri Tipi	Boyut	Açıklama
-Sıcaklık	int16	2 byte	Sıcaklık değeri × 100
-Zaman sayacı	uint32	4 byte	Açılıştan itibaren geçen saniye
-Pil seviyesi	uint8	1 byte	Yaklaşık pil yüzdesi
-Toplam		7 byte	
+| Alan | Veri Tipi | Boyut | Açıklama |
+|---|---|---:|---|
+| Sıcaklık | `int16` | 2 byte | Sıcaklık değeri × 100 |
+| Zaman sayacı | `uint32` | 4 byte | Açılıştan itibaren geçen saniye |
+| Pil seviyesi | `uint8` | 1 byte | Yaklaşık pil yüzdesi |
+| **Toplam** | | **7 byte** | |
 
-Notlar:
+**Notlar:**
 
-Zaman bilgisi gerçek tarih ve saat değildir; cihaz açıldıktan sonra geçen süreyi saniye cinsinden ifade eder.
-Sıcaklık verisi 0.01 °C çözünürlükte kodlanacaktır.
-Pil yüzdesi henüz kesinleştirilmemiştir.
-Byte sıralaması (endianness), BLE reklam türü ve Manufacturer ID alıcı tarafla birlikte kesinleştirilecektir.
+- Zaman bilgisi gerçek tarih ve saat değildir; cihaz açıldıktan sonra geçen süreyi saniye cinsinden ifade eder.
+- Sıcaklık verisi 0.01 °C çözünürlükte kodlanacaktır.
+- Pil yüzdesi henüz kesinleştirilmemiştir.
+- Byte sıralaması (endianness), BLE reklam türü ve Manufacturer ID alıcı tarafla birlikte kesinleştirilecektir.
 
 
 8. Ölçüm ve Test Planı
