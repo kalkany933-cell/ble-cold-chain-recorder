@@ -58,8 +58,8 @@ Bu değerler proje hedefidir. Gerçek ölçüm ve test sonuçları elde edildikt
             |
             | OneWire
             v
-         DS18B20
-      Sıcaklık Sensörü
+         DS18B20  Sıcaklık Sensörü
+     
             |
             v
       Sıcaklık Verisi
