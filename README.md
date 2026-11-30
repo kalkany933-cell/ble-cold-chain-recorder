@@ -29,9 +29,9 @@ Bulut sistemi
 
 3. Kullanılacak Donanımlar
    
-ESP32 ESP-32S WiFi + Bluetooth Dual-Mode geliştirme kartı (30 pin)
-Su geçirmez DS18B20 dijital sıcaklık sensörü
-4.7 kΩ pull-up direnci
+ESP32 ESP-32S WiFi + Bluetooth Dual-Mode geliştirme kartı (30 pin),
+Su geçirmez DS18B20 dijital sıcaklık sensörü,
+4.7 kΩ pull-up direnci,
 Breadboard ve jumper kablolar
 
 Sensör ile mikrodenetleyici arasındaki haberleşme OneWire protokolü üzerinden gerçekleştirilecektir.
@@ -50,7 +50,7 @@ Bu değerler proje hedefidir. Gerçek ölçüm ve test sonuçları elde edildikt
 
 5. Sistem Blok Diyagramı
    
-text
+
        Güç Kaynağı
             |
             v
