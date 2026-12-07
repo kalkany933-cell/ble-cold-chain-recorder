@@ -277,10 +277,32 @@ Sharma ve arkadaşları (2022), güneş enerjili soğutma sistemlerini incelemi�
 5. Kumar, R. ve ark. (2021). *Kesitsel Saha Araştırması.* Tam çalışma başlığı: ___; Yayın yeri: ___; DOI: ___.
 
 
-### 12. Sonraki Çalışmalar
+# 12. BLE Tabanlı İlaç ve Aşı Soğuk Zincir Takip Etiketi – BLE Test ve Yayın Kayıtları
 
-- Sensör ölçümlerinin referans termometre ile karşılaştırılması.
-- Farklı sıcaklık ortamlarında ölçüm testlerinin yapılması.
+### BLE Oda Sıcaklığı Testi
+![BLE Oda Sıcaklığı 1](BLE_Oda_S%C4%B1cakl%C4%B1%C4%9F%C4%B11.png)
+
+### BLE Buzlu Su Testi
+![BLE Buzlu Su 1](BLE_Buzlu_Su1.png)
+![BLE Buzlu Su 2](BLE_Buzlu_Su2.png)
+
+### nRF Connect – Oda Sıcaklığı
+![nRF Connect Oda Sıcaklığı 1](nRF_Connect_Oda_S%C4%B1cakl%C4%B1%C4%9F%C4%B11.jpeg)
+![nRF Connect Oda Sıcaklığı 2](nRF_Connect_Oda_S%C4%B1cakl%C4%B1%C4%9F%C4%B12.jpeg)
+![nRF Connect Oda Sıcaklığı 3](nRF_Connect_Oda_S%C4%B1cakl%C4%B1%C4%9F%C4%B13.jpeg)
+![nRF Connect Oda Sıcaklığı 4](nRF_Connect_Oda_S%C4%B1cakl%C4%B1%C4%9F%C4%B14.jpeg)
+
+### nRF Connect – Buzlu Su
+![nRF Connect Buzlu Su 1](nRF_Connect_Buzlu_Su1.jpeg)
+![nRF Connect Buzlu Su 2](nRF_Connect_Buzlu_Su2.jpeg)
+![nRF Connect Buzlu Su 3](nRF_Connect_Buzlu_Su3.jpeg)
+![nRF Connect Buzlu Su 4](nRF_Connect_Buzlu_Su4.jpeg)
+
+### BLE Yayın Kaynak Kodu
+[BLE Sıcaklık Yayın Arduino Kodu](ble_sicaklik_yayin.ino)
+
+### 13. Sonraki Çalışmalar
+
 - BLE Advertising üzerinden sıcaklık verisinin yayınlanması.
 - BLE veri paketinin doğrulanması.
 - Sistemin güç tüketiminin ölçülmesi.
