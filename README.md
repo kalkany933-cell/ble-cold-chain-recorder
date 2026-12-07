@@ -78,7 +78,7 @@ Fiyatlar Robotistan üzerinden alınan ve %20 KDV dâhil olduğu belirtilen sat�
 | Multimetre | 1 | Elimde | — | 0,00 |
 | 3.7 V LiPo pil | 1 | Temin edilecek | — | — |
 | Pil bağlantı kablosu / konnektörü | 1 | Temin edilecek | — | — |
-| Referans termometre | 1 | Ödünç alınacak / temin edilecek | — | — |
+| Referans termometre | 1 | Ödünç alındı | — | — |
 | Akım ölçümü için uygun ölçüm cihazı | 1 | Ödünç alınacak / temin edilecek | — | — |
 
 **Robotistan satın alma toplamı: 551,98 TL**
@@ -163,7 +163,7 @@ Sıcaklık bilgisi, çalışma süresini gösteren sayaç ve pil seviyesi BLE ü
 | Serial Monitor üzerinden sıcaklık verisinin alınması | Tamamlandı |
 | Oda sıcaklığında ilk ölçüm testi | Tamamlandı |
   Buzlu su ortamında ilk sıcaklık ölçümü testi | Tamamlandı
-| Sensör ölçümünün referans termometreyle karşılaştırılması | Beklemede |
+| Sensör ölçümünün referans termometreyle karşılaştırılması | Tamamlandı |
 | BLE Advertising uygulaması | Beklemede |
 | BLE veri paketinin doğrulanması | Beklemede |
 | Ortalama akım ölçümü | Beklemede |
@@ -226,18 +226,16 @@ Kodun ESP32'ye yüklenmesinin ardından Arduino IDE Serial Monitor üzerinden s�
 
 **Genel değerlendirme:** ESP32 ile DS18B20 arasındaki haberleşme sağlanmış ve farklı sıcaklık koşullarında ölçüm alınmıştır.
 
-**Not:** ±1 °C ölçüm doğruluğu hedefi henüz referans termometreyle karşılaştırılarak doğrulanmamıştır.
-
+**Not:** DS18B20 sensörünün ölçüm sonuçları, referans termometre ile buzlu su ve oda sıcaklığı ortamlarında karşılaştırılmıştır. Her iki testte de en büyük mutlak ölçüm farkı 0.44 °C olarak hesaplanmış ve belirlenen ±1 °C ölçüm doğruluğu hedefi sağlanmıştır. Bu sonuçlar gerçekleştirilen test koşulları için geçerlidir.
 
 ### 10.3.1. Referans Termometre ile Karşılaştırma
 
-| Ölçüm ortamı | Sensör ölçümleri (°C) | Sensör ortalaması (°C) | Referans ölçümü | Ortalama mutlak fark (°C) | En büyük mutlak fark (°C) |
-| --- | --- | ---: | --- | ---: | ---: |
-| Buzlu su | 0.75, 0.50, 0.44, 0.31, 0.19 | 0.438 | Mevcut değil | Hesaplanamadı | Hesaplanamadı |
-| Oda sıcaklığı | 26.37, 26.37, 26.37, 26.44, 26.44 | 26.404 | Mevcut değil | Hesaplanamadı | Hesaplanamadı |
+| Ölçüm ortamı | Sensör ölçümleri (°C) | Sensör ortalaması (°C) | Referans ölçümü (°C) | Ortalama mutlak fark (°C) | En büyük mutlak fark (°C) |
+|---|---|---:|---:|---:|---:|
+| Buzlu su | 0.75, 0.50, 0.44, 0.31, 0.19 | 0.438 | 0.45 | 0.152 | 0.30 |
+| Oda sıcaklığı | 26.37, 26.37, 26.37, 26.44, 26.44 | 26.404 | 26.00 | 0.398 | 0.44 |
 
-**Açıklama:** DS18B20 sensörü ile buzlu su ve oda ortamında beşer sıcaklık ölçümü gerçekleştirilmiştir. Referans termometre bulunmadığından ölçümlerin ortalama mutlak farkı ve en büyük mutlak farkı hesaplanamamış, referans karşılaştırması sonraki testlere bırakılmıştır.
-
+**Açıklama:** DS18B20 sensörü ile buzlu su ve oda ortamında beşer sıcaklık ölçümü gerçekleştirilmiştir. Ölçümler, ödünç alınan referans termometre ile karşılaştırılmıştır. Buzlu su ortamında referans termometre 0.45 °C, oda sıcaklığında ise 26.00 °C değerini göstermiştir. Yapılan hesaplamalar sonucunda buzlu su ortamında ortalama mutlak fark 0.152 °C, en büyük mutlak fark 0.30 °C; oda sıcaklığında ise ortalama mutlak fark 0.398 °C, en büyük mutlak fark 0.44 °C olarak hesaplanmıştır. Her iki ortamda da ölçüm farkları ±1 °C hedef sınırı içerisinde kalmıştır.
 
 ### 10.4. Deney Görselleri ve Arduino Kaynak Kodu
 
