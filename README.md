@@ -164,7 +164,7 @@ Sıcaklık bilgisi, çalışma süresini gösteren sayaç ve pil seviyesi BLE ü
 | Oda sıcaklığında ilk ölçüm testi | Tamamlandı |
   Buzlu su ortamında ilk sıcaklık ölçümü testi | Tamamlandı
 | Sensör ölçümünün referans termometreyle karşılaştırılması | Tamamlandı |
-| BLE Advertising uygulaması | Beklemede |
+| BLE Advertising uygulaması | Tamamlandı |
 | BLE veri paketinin doğrulanması | Beklemede |
 | Ortalama akım ölçümü | Beklemede |
 | Pil ömrü tahmini | Beklemede |
@@ -303,7 +303,6 @@ Sharma ve arkadaşları (2022), güneş enerjili soğutma sistemlerini incelemi�
 
 ### 13. Sonraki Çalışmalar
 
-- BLE Advertising üzerinden sıcaklık verisinin yayınlanması.
 - BLE veri paketinin doğrulanması.
 - Sistemin güç tüketiminin ölçülmesi.
 - Ortalama akım üzerinden pil ömrünün tahmin edilmesi.
