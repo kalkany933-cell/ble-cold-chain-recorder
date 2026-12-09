@@ -301,6 +301,24 @@ Sharma ve arkadaşları (2022), güneş enerjili soğutma sistemlerini incelemi�
 ### BLE Yayın Kaynak Kodu
 [BLE Sıcaklık Yayın Arduino Kodu](ble_sicaklik_yayin.ino)
 
+
+### 12.1. Oda Sıcaklığında BLE Advertising Testi
+
+Oda sıcaklığında ESP32 ve DS18B20 kullanılarak sıcaklık ölçümleri gerçekleştirilmiş ve elde edilen veriler BLE Advertising aracılığıyla yayınlanmıştır. Seri Monitör üzerinden 10 saniyelik aralıklarla alınan ölçümlerde sıcaklık değerinin 28.38 °C'den 28.19 °C'ye doğru değiştiği ve daha sonra kararlı hâle geldiği gözlemlenmiştir.
+
+nRF Connect uygulamasında "SK-Etiket" isimli BLE cihazı algılanmış, reklam aralığının yaklaşık 1000 ms olduğu görülmüştür. Manufacturer Data alanındaki 7 byte veri paketi incelendiğinde sıcaklık, açılıştan itibaren geçen süre ve pil yüzdesi bilgilerinin little-endian biçiminde taşındığı doğrulanmıştır.
+
+Örneğin, `16 0B 0A 00 00 00 00` veri paketi 28.38 °C sıcaklık, 10 saniyelik zaman sayacı ve %0 pil seviyesi bilgilerini içermektedir. Seri Monitör ve nRF Connect verilerinin birbiriyle eşleşmesi, sıcaklık ölçümünün BLE reklam paketi üzerinden kablosuz olarak iletilebildiğini göstermektedir.
+
+Bu deney sonucunda ESP32 ve DS18B20 tabanlı vericinin oda sıcaklığındaki ölçüm ve BLE yayın işlevleri test edilmiştir. Pil yüzdesi alanı ise gerçek pil bağlantısı ve gerilim ölçümüyle henüz doğrulanmamıştır.
+
+### 12.2. Buzlu Su Ortamında BLE Advertising Testi
+
+Buzlu su ortamında ESP32 ve DS18B20 kullanılarak sıcaklık ölçümü gerçekleştirilmiş ve ölçüm sonuçları BLE Advertising aracılığıyla yayınlanmıştır. nRF Connect uygulamasında "SK-Etiket" isimli cihaz algılanmış, yaklaşık 1000 ms reklam aralığı gözlemlenmiştir.
+
+Manufacturer Data alanında görüntülenen `2C 00 32 00 00 00 00` verisi incelendiğinde sıcaklık değerinin 0.44 °C, açılıştan itibaren geçen sürenin 50 saniye ve pil yüzdesinin %0 olduğu görülmüştür. Bu sonuçlar, 7 byte'lık veri paketinin BLE reklamı üzerinden telefona ulaştığını ve Seri Monitör ölçümüyle uyumlu olduğunu göstermektedir.
+
+
 ### 13. Sonraki Çalışmalar
 
 - Sistemin güç tüketiminin ölçülmesi.
