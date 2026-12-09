@@ -366,6 +366,10 @@ Not: Pil ölçüm girişi henüz gerçek pil gerilimiyle doğrulanmadığından 
 
 **4. Ham veri dosyaları**
 
+  * `Oda_Sıcaklığı.png`
+  * `Buzlu_Su.png`
+  * `Kod.png`
+  * `DS18B20_Sicaklik_Olcumu.ino`
   * `BLE_Oda_Sıcaklığı1.png`
   * `BLE_Buzlu_Su1.png`
   * `BLE_Buzlu_Su2.png`
