@@ -389,7 +389,32 @@ Not: Pil ölçüm girişi henüz gerçek pil gerilimiyle doğrulanmadığından 
 Sıcaklık ölçümünde en büyük mutlak farkın ±1 °C hedef sınırını aşmaması başarı kriteri olarak kabul edilecektir. BLE testinde ise gönderilen sıcaklık ve zaman bilgilerinin Seri Monitör verileriyle eşleşmesi beklenecektir.
 
 
-### 14. Bulgular
+## 14. Bulgular Tablo
+
+### Sıcaklık Ölçüm Sonuçları
+
+| Ölçüm Ortamı | Ölçüm Sayısı | DS18B20 Ortalama (°C) | Standart Sapma (°C) | Referans Termometre (°C) | Ortalama Mutlak Fark (°C) | Maksimum Mutlak Fark (°C) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Buzlu su | 5 | 0,438 | 0,212 | 0,45 | 0,152 | 0,30 |
+| Oda sıcaklığı | 5 | 26,404 | 0,039 | 26,00 | 0,398 | 0,44 |
+
+### Başarı Kriterlerinin Değerlendirilmesi
+
+| Başarı Ölçütü | Hedef | Elde Edilen Sonuç | Durum |
+| --- | --- | --- | --- |
+| Sıcaklık ölçüm hatası | Referans termometreye göre ±1 °C veya daha az | Buzlu su: maksimum 0,30 °C; oda sıcaklığı: maksimum 0,44 °C | Hedef sağlandı |
+| Tahmini pil ömrü | En az 30 gün | Henüz ölçülmedi | Değerlendirme bekliyor |
+
+### BLE Veri Paketi Test Sonuçları
+
+| Test Ortamı | Örnek Sıcaklık | Zaman Sayacı | Pil Seviyesi | Sıcaklık Verisinin Paket İçindeki Karşılığı |
+| --- | ---: | ---: | ---: | --- |
+| Buzlu su | 0,44 °C | 50 saniye | %0 | `2C 00` |
+| Oda sıcaklığı | 28,38 °C | 10 saniye | %0 | `16 0B` |
+
+BLE paketindeki sıcaklık ve zaman sayacı değerleri, Seri Monitör çıktılarıyla karşılaştırılmış ve uyumlu olduğu görülmüştür. Pil seviyesi alanında görülen %0 değeri, gerçek pil seviyesi olarak doğrulanmamıştır.
+
+### 14.1. Bulgular Yorum
 
 ESP32 geliştirme kartı ve DS18B20 sıcaklık sensörü kullanılarak buzlu su ve oda sıcaklığı ortamlarında beşer ölçüm gerçekleştirilmiştir. Buzlu su ortamında sensör ölçümlerinin ortalaması 0.438 °C, örneklem standart sapması 0.212 °C; oda sıcaklığında ise ortalama 26.404 °C ve standart sapma 0.039 °C olarak hesaplanmıştır. Referans termometre ile yapılan karşılaştırmada ortalama mutlak fark buzlu su ortamında 0.152 °C, oda sıcaklığında 0.398 °C olarak bulunmuştur. En büyük mutlak farklar sırasıyla 0.30 °C ve 0.44 °C olup her iki ortamda da belirlenen ±1 °C başarı kriterinin altında kalmıştır. Ayrıca BLE Advertising testlerinde sıcaklık ve zaman sayacı bilgilerinin 7 byte veri paketiyle nRF Connect uygulamasına aktarılabildiği ve incelenen örneklerde Seri Monitör değerleriyle eşleştiği görülmüştür.
 
