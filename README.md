@@ -319,6 +319,19 @@ Buzlu su ortamında ESP32 ve DS18B20 kullanılarak sıcaklık ölçümü gerçek
 Manufacturer Data alanında görüntülenen `2C 00 32 00 00 00 00` verisi incelendiğinde sıcaklık değerinin 0.44 °C, açılıştan itibaren geçen sürenin 50 saniye ve pil yüzdesinin %0 olduğu görülmüştür. Bu sonuçlar, 7 byte'lık veri paketinin BLE reklamı üzerinden telefona ulaştığını ve Seri Monitör ölçümüyle uyumlu olduğunu göstermektedir.
 
 
+### 12.3. BLE Yayınının Test Edilmesi ve Veri Paketinin Doğrulanması
+
+ESP32 üzerinde DS18B20 sensöründen alınan sıcaklık bilgisi, zaman sayacı ve pil yüzdesi 7 byte'lık veri paketi hâline getirilerek BLE Advertising yöntemiyle yayınlanmıştır. Yayın yapan cihaz, nRF Connect uygulaması üzerinden "SK-Etiket" adıyla algılanmıştır.
+
+Veri paketinin doğrulanması için Seri Monitör çıktıları ile nRF Connect uygulamasında görüntülenen Manufacturer Data alanları karşılaştırılmıştır. Buzlu su testinde `2C 00 32 00 00 00 00` paketi çözümlendiğinde sıcaklık 0.44 °C, zaman sayacı 50 saniye ve pil seviyesi %0 olarak elde edilmiştir. Aynı anda Seri Monitör'de de 0.44 °C ölçülmüştür.
+
+Oda sıcaklığı testinde `16 0B 0A 00 00 00 00` paketi incelendiğinde sıcaklık 28.38 °C, zaman sayacı 10 saniye ve pil seviyesi %0 olarak çözülmüştür. Bu değerler Seri Monitör çıktısıyla eşleşmiştir.
+
+Her iki testte de sıcaklık verisinin int16 veri tipiyle, 0.01 °C çözünürlükte ve Little Endian bayt sıralamasıyla doğru şekilde taşındığı görülmüştür. Böylece DS18B20 sensöründen alınan sıcaklık bilgisinin ESP32 tarafından BLE reklam paketi aracılığıyla kablosuz olarak iletilebildiği doğrulanmıştır.
+
+Not: Pil ölçüm girişi henüz gerçek pil gerilimiyle doğrulanmadığından paket içerisindeki %0 değeri gerçek pil doluluk oranını temsil etmemektedir.
+
+
 ### 13. Sonraki Çalışmalar
 
 - Sistemin güç tüketiminin ölçülmesi.
