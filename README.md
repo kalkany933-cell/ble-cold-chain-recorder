@@ -332,7 +332,60 @@ Her iki testte de sıcaklık verisinin int16 veri tipiyle, 0.01 °C çözünürl
 Not: Pil ölçüm girişi henüz gerçek pil gerilimiyle doğrulanmadığından paket içerisindeki %0 değeri gerçek pil doluluk oranını temsil etmemektedir.
 
 
-### 13. Sonraki Çalışmalar
+### 13. Ölçüm Planı
+
+**Ölçüm kriteri:** DS18B20 sıcaklık sensörünün referans termometreye göre ölçüm farkının ±1 °C veya daha az olması. Ek olarak, sıcaklık verisinin 7 byte BLE reklam paketiyle doğru aktarılması kontrol edilecektir.
+
+**1. Sıcaklık ölçüm doğruluğu testi**
+
+- Buzlu su ve oda sıcaklığı ortamlarında test yapılacaktır.
+- Her ortamda DS18B20 ile 5 ölçüm alınacaktır.
+- Aynı ortamda referans termometre değeri kaydedilecektir.
+- Sensör ölçümlerinin ortalaması, referans termometre değeri ve mutlak fark hesaplanacaktır.
+- En büyük mutlak farkın 1 °C veya altında olup olmadığı kontrol edilecektir.
+
+**2. BLE veri aktarım testi**
+
+- ESP32'nin "SK-Etiket" adıyla yayın yaptığı nRF Connect üzerinden kontrol edilecektir.
+- Her iki ortamda en az bir BLE veri paketi kaydedilecektir.
+- 7 byte paketin sıcaklık, zaman sayacı ve pil yüzdesi alanları çözümlenecektir.
+- BLE paketindeki sıcaklık değeri Seri Monitör çıktısıyla karşılaştırılacaktır.
+- Reklam aralığının yaklaşık 1000 ms olup olmadığı gözlemlenecektir.
+
+**3. Kaydedilecek veriler**
+
+- Ölçüm ortamı
+- Sensör sıcaklık değerleri
+- Referans termometre değeri
+- Sensör sıcaklık ortalaması
+- Ortalama ve en büyük mutlak fark
+- Seri Monitör zaman sayacı
+- BLE ham hexadecimal veri paketi
+- BLE reklam aralığı
+- Pil yüzdesi alanı
+
+**4. Ham veri dosyaları**
+
+  * `BLE_Oda_Sıcaklığı1.png`
+  * `BLE_Buzlu_Su1.png`
+  * `BLE_Buzlu_Su2.png`
+  * `nRF_Connect_Oda_Sıcaklığı1.jpeg`
+  * `nRF_Connect_Oda_Sıcaklığı2.jpeg`
+  * `nRF_Connect_Oda_Sıcaklığı3.jpeg`
+  * `nRF_Connect_Oda_Sıcaklığı4.jpeg`
+  * `nRF_Connect_Buzlu_Su1.jpeg`
+  * `nRF_Connect_Buzlu_Su2.jpeg`
+  * `nRF_Connect_Buzlu_Su3.jpeg`
+  * `nRF_Connect_Buzlu_Su4.jpeg`
+  * `ble_sicaklik_yayin.ino`
+ 
+ 
+**5. Değerlendirme**
+
+Sıcaklık ölçümünde en büyük mutlak farkın ±1 °C hedef sınırını aşmaması başarı kriteri olarak kabul edilecektir. BLE testinde ise gönderilen sıcaklık ve zaman bilgilerinin Seri Monitör verileriyle eşleşmesi beklenecektir.
+
+
+### 14. Sonraki Çalışmalar
 
 - Sistemin güç tüketiminin ölçülmesi.
 - Ortalama akım üzerinden pil ömrünün tahmin edilmesi.
