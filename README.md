@@ -389,7 +389,12 @@ Not: Pil ölçüm girişi henüz gerçek pil gerilimiyle doğrulanmadığından 
 Sıcaklık ölçümünde en büyük mutlak farkın ±1 °C hedef sınırını aşmaması başarı kriteri olarak kabul edilecektir. BLE testinde ise gönderilen sıcaklık ve zaman bilgilerinin Seri Monitör verileriyle eşleşmesi beklenecektir.
 
 
-### 14. Sonraki Çalışmalar
+### 14. Bulgular
+
+ESP32 geliştirme kartı ve DS18B20 sıcaklık sensörü kullanılarak buzlu su ve oda sıcaklığı ortamlarında beşer ölçüm gerçekleştirilmiştir. Buzlu su ortamında sensör ölçümlerinin ortalaması 0.438 °C, örneklem standart sapması 0.212 °C; oda sıcaklığında ise ortalama 26.404 °C ve standart sapma 0.039 °C olarak hesaplanmıştır. Referans termometre ile yapılan karşılaştırmada ortalama mutlak fark buzlu su ortamında 0.152 °C, oda sıcaklığında 0.398 °C olarak bulunmuştur. En büyük mutlak farklar sırasıyla 0.30 °C ve 0.44 °C olup her iki ortamda da belirlenen ±1 °C başarı kriterinin altında kalmıştır. Ayrıca BLE Advertising testlerinde sıcaklık ve zaman sayacı bilgilerinin 7 byte veri paketiyle nRF Connect uygulamasına aktarılabildiği ve incelenen örneklerde Seri Monitör değerleriyle eşleştiği görülmüştür.
+
+
+### 15. Sonraki Çalışmalar
 
 - Sistemin güç tüketiminin ölçülmesi.
 - Ortalama akım üzerinden pil ömrünün tahmin edilmesi.
