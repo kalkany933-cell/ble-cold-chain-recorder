@@ -423,3 +423,8 @@ ESP32 geliştirme kartı ve DS18B20 sıcaklık sensörü kullanılarak buzlu su 
 
 - Sistemin güç tüketiminin ölçülmesi.
 - Ortalama akım üzerinden pil ömrünün tahmin edilmesi.
+
+
+### 16. Bitirme Projesi Raporu
+
+[Yusuf_Kalkan_233204022_Bitirme_Projesi1_Raporu.pdf](Yusuf_Kalkan_233204022_Bitirme_Projesi1_Raporu.pdf)
