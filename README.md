@@ -428,3 +428,8 @@ ESP32 geliştirme kartı ve DS18B20 sıcaklık sensörü kullanılarak buzlu su 
 ### 16. Bitirme Projesi1 Raporu
 
 [Yusuf_Kalkan_233204022_Bitirme_Projesi1_Raporu.pdf](Yusuf_Kalkan_233204022_Bitirme_Projesi1_Raporu.pdf)
+
+
+### TÜBİTAK 2242 Başvuru Dosyası
+
+[233204022_Yusuf_Kalkan_Bitirme_Projesi1_TÜBİTAK2242_Başvuru_Dosyası.pdf](233204022_Yusuf_Kalkan_Bitirme_Projesi1_TÜBİTAK2242_Başvuru_Dosyası.pdf)
